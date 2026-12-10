@@ -1,3 +1,12 @@
+# ==============================================================================
+# CrazyBox Tools (v0.01) for Autodesk Maya
+# Copyright (c) 2026 [Garpich]. All rights reserved.
+#
+# License: Free for personal, educational, and studio production use.
+#          Selling or redistributing this tool (or derivatives) for profit
+#          is strictly prohibited. See LICENSE file for full terms.
+# Official Repository: https://github.com/Garpich/CrazyBox
+# ==============================================================================
 from maya import cmds
 import maya.api.OpenMaya as om
 
