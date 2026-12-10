@@ -4,7 +4,7 @@
 
 CrazyBox is a custom rigging and skinning toolset for Autodesk Maya 2027, built to let you rotate, translate, and test joint deformations in real time while painting skin weights—without selecting joints in the viewport or dropping your active brush tool.
 
-📖 Full Illustrated PDF User Guide (CrazyBox_Maya2027_User_Guide.pdf) is included directly inside the repository and release archive!
+📖 Full Illustrated PDF User Guide (CrazyBox_tools_user_guide.pdf) is included directly inside the repository and release archive!
 
 Key Features
 
