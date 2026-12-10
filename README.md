@@ -31,7 +31,7 @@ Real-time joint manipulation, virtual transform scrubbers, context-aware radial 
 
 **CrazyBox** is completely free and open to use! If it saves you time during rigging and skinning, feel free to support development or follow along for upcoming releases:
 
-* **Boosty (Free Posts, Devlogs & Support):** [LINK]
+* **[Boosty (Free Posts, Devlogs & Support)](https://boosty.to/crazy_box)**
 * **SubscribeStar (Free Posts, Devlogs & Support):** [LINK]
 
 ---
