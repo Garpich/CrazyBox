@@ -33,4 +33,4 @@
 
 ---
 
-*← Back to [CrazyBox Repository Overview](../README.md)*
+*← Back to [CrazyBox Repository Overview](../)*
