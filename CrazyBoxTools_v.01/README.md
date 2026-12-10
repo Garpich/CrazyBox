@@ -33,4 +33,8 @@
 
 ---
 
+## 📄 License
+**CrazyBox Tools** is free to use for both personal and commercial 3D production projects. However, selling, sublicensing, or redistributing the tool itself (or modified versions of it) for profit is prohibited without explicit permission from the author.
+
+
 *← Back to [CrazyBox Repository Overview](../)*
