@@ -9,7 +9,6 @@
 ## ✨ Key Features
 
 * **No-Select Joint Control:** Store up to 10 joints in quick-access slots and manipulate transforms smoothly via virtual scrubbers—without losing your active *Paint Skin Weights* context.
-* **Dual-State Pose Reset:** Separate restore points for **Session Start** (revert only your latest tweaks per axis) and **Saved Slot Pose** (revert all the way back to the pose recorded when saved).
 * **Context-Aware Radial Marking Menu:** Summon a radial menu under your cursor (`q` by default) to switch slots or pick active skin influences on the fly via Right-Click in Paint mode.
 * **CrazyBox: Mini Me (Floating HUD):** A compact, semi-transparent viewport overlay featuring smart hover-focus automation—simply hover your cursor over the widget to activate hotkeys and scrubbers without clicking.
 * **CrazyBox: Notepad (Calculator & Pose Parser):** A lightweight floating scratchpad with an inline math evaluator and a line-by-line joint transform command parser.
