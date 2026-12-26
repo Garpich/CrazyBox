@@ -8,7 +8,7 @@ Official release repository for **CrazyBox** — custom Python & PySide6 tools f
 
 ## 📦 Available Releases
 
-### [CrazyBox Tools (v0.01)](./CrazyBoxTools_v.01)
+### [CrazyBox Tools (v0.02)](./CrazyBoxTools_v.02)
 Real-time joint manipulation, virtual transform scrubbers, context-aware radial marking menu, floating HUD (*Mini Me*), and live pose command parser (*Notepad*)—built to let you test deformations while painting skin weights without dropping your active brush.
 
 * **Target Environment:** Autodesk Maya 2027 (Python 3, Maya API 2.0, PySide6)
@@ -22,7 +22,7 @@ Real-time joint manipulation, virtual transform scrubbers, context-aware radial 
 ## 🚀 Quick Start
 
 1. Download the latest archive from **[Releases](../../releases)** (or clone this repository).
-2. Open the [`CrazyBoxTools_v.01`](./CrazyBoxTools_v.01) folder.
+2. Open the [`CrazyBoxTools_v.02`](./CrazyBoxTools_v.02) folder.
 3. Follow the local `README.md` or the included **Illustrated User Guide (PDF)** for drag-and-drop installation.
 
 ---
