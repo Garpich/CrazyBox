@@ -256,6 +256,8 @@ def cntx_check(self):
         return 'ngst2' 
     elif 'sculptMeshCacheContext' in self.current_maya_context or 'sculptContext' in self.current_maya_context:
         return 'sculpt'
+    elif 'nexQuadDrawCtx' in self.current_maya_context:
+        return 'quaddraw'
     return False
 
 def art_save_experimental(self, cntx):
@@ -446,38 +448,109 @@ def camera_target(self, target_name='CrazyBoxCamTempTarget', live_flag=True):
         fn_dep.findPlug('overrideVisibility', False).setBool(False)
 
 def impact(self):
-    intersection = None
     import maya.api.OpenMayaUI as omui
     active_view = omui.M3dView.active3dView()
+    screen_x = int(self._local_pos_[0])
+    screen_y = int(self._local_pos_[1])
 
-    screen_x = self._local_pos_[0]
-    screen_y = self._local_pos_[1]
- 
     ray_source = om.MPoint()
     ray_direction = om.MVector()
-    active_view.viewToWorld(int(screen_x), int(screen_y), ray_source, ray_direction)
-    try:
-        selection = om.MGlobal.getActiveSelectionList()
-        if selection.isEmpty():
-            return None
-        dag_path = selection.getDagPath(0)
-        dag_path.extendToShape() 
-        if dag_path.hasFn(om.MFn.kMesh):
-            fn_mesh = om.MFnMesh(dag_path)
-            
+    active_view.viewToWorld(screen_x, screen_y, ray_source, ray_direction)
+
+    float_source = om.MFloatPoint(ray_source)
+    float_dir = om.MFloatVector(ray_direction)
+
+    target_paths = []
+    seen_paths = set()
+
+    # 1. Собираем все меши из текущего выделения (Paint Skin Weights / активная сетка ретопологии)
+    selection = om.MGlobal.getActiveSelectionList()
+    for i in range(selection.length()):
+        try:
+            dag = selection.getDagPath(i)
+            collect_mesh_shapes(dag, target_paths, seen_paths)
+        except Exception:
+            continue
+
+    # 2. Добавляем все меши в режиме Make Live (актуально для Quad Draw)
+    live_objs = cmds.ls(live=True, long=True) or []
+    if live_objs:
+        live_sel = om.MSelectionList()
+        for obj in live_objs:
+            try:
+                live_sel.add(obj)
+            except Exception:
+                continue
+        for i in range(live_sel.length()):
+            try:
+                dag = live_sel.getDagPath(i)
+                collect_mesh_shapes(dag, target_paths, seen_paths)
+            except Exception:
+                continue
+
+    hilite_objs = cmds.ls(hilite=True, long=True) or []
+    if hilite_objs:
+        hilite_sel = om.MSelectionList()
+        for obj in hilite_objs:
+            try:
+                hilite_sel.add(obj)
+            except Exception:
+                continue
+        for i in range(hilite_sel.length()):
+            try:
+                dag = hilite_sel.getDagPath(i)
+                collect_mesh_shapes(dag, target_paths, seen_paths)
+            except Exception:
+                continue
+    if not target_paths:
+        return None
+
+    best_hit_point = None
+    min_ray_param = 999999.0
+
+    for dag in target_paths:
+        try:
+            fn_mesh = om.MFnMesh(dag)
             intersection = fn_mesh.closestIntersection(
-                om.MFloatPoint(ray_source),
-                om.MFloatVector(ray_direction),
+                float_source,
+                float_dir,
                 om.MSpace.kWorld,
                 999999.0,
                 False
             )
-    except Exception:
-        return None
-    if intersection:
-        hit_point, hit_ray_param, hit_face, hit_triangle, hit_bary1, hit_bary2 = intersection
-        return (hit_point.x, hit_point.y, hit_point.z)
-    return None 
+            if intersection:
+                hit_point, hit_ray_param, *_ = intersection
+                if hit_ray_param < min_ray_param:
+                    min_ray_param = hit_ray_param
+                    best_hit_point = hit_point
+        except Exception:
+            continue
+
+    if best_hit_point is not None:
+        return (best_hit_point.x, best_hit_point.y, best_hit_point.z)
+    return None
+
+def collect_mesh_shapes(dag_path, out_list, seen_set):
+    if dag_path.hasFn(om.MFn.kMesh):
+        fn_dag = om.MFnDagNode(dag_path)
+        if not fn_dag.isIntermediateObject:
+            full_name = dag_path.fullPathName()
+            if full_name not in seen_set:
+                seen_set.add(full_name)
+                out_list.append(dag_path)
+        return
+
+    num_shapes = dag_path.numberOfShapesDirectlyBelow()
+    for idx in range(num_shapes):
+        shape_dag = om.MDagPath(dag_path)
+        shape_dag.extendToShape(idx)
+        if shape_dag.hasFn(om.MFn.kMesh):
+            fn_dag = om.MFnDagNode(shape_dag)
+            if not fn_dag.isIntermediateObject:
+                full_name = shape_dag.fullPathName()
+                if full_name not in seen_set:
+                    seen_set.add(full_name)
+                    out_list.append(shape_dag)
 
 def implicit_press(self, event, trs, axis, scrubber):
     self.multiply = 1

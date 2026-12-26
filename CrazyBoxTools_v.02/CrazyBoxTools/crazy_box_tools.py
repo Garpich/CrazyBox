@@ -71,7 +71,7 @@ maya_main_win()
         #   special button! (comand, no self.wid.. , etc.) ?
         #   new cbt_sys_def (?) for cycles, and other 'sys' func
         #   
-        #   for notepad: special smbl for groupe avtion (?) (maybe #!{ bal bal } )
+        #   for notepad: special smbl for groupe action (?) (maybe #!{ bal bal } )
         #   undo for cbt action - on/off chekbox? -nah
         #
         #   fitview (for camera force focus - ignore slide option)

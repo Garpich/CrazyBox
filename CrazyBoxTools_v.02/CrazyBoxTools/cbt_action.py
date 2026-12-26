@@ -690,13 +690,14 @@ def fit_view(self, impact=True):
         if art_cntx:
             if art_cntx != 'sculpt':
                 tmp_target = core.art_save_experimental(self, art_cntx)
-        elif select_array == 1:
-            tmp_target = selected[0] if cmds.objectType(selected[0]) == 'joint' else None
-        elif select_array > 1:
-            tmp_target = None
+
+        elif select_array == 1 and cmds.objectType(selected[0]) == 'joint':
+            tmp_target = selected[0]
 
     if not tmp_target and self.var_target_jnt:
-        tmp_target = self.var_target_jnt if cmds.objExists(self.var_target_jnt) else None
+        block_target = (self.focus_alt and self.focus_jnt_first and select_array > 0 and not art_cntx)
+        if not block_target and cmds.objExists(self.var_target_jnt):
+            tmp_target = self.var_target_jnt
 
     if tmp_target:
         core.camera_jnt_focus_default(self, target_jnt=tmp_target, force_focus=True, impact=impact_loc)
