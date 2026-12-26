@@ -12,7 +12,7 @@
 * **Context-Aware Radial Marking Menu:** Summon a radial menu under your cursor (`q` by default) to switch slots or pick active skin influences on the fly via Right-Click in Paint mode.
 * **CrazyBox: Mini Me (Floating HUD):** A compact, semi-transparent viewport overlay featuring smart hover-focus automation—simply hover your cursor over the widget to activate hotkeys and scrubbers without clicking.
 * **CrazyBox: Notepad (Calculator & Pose Parser):** A lightweight floating scratchpad with an inline math evaluator and a line-by-line joint transform command parser.
-* **Non-Destructive Hotkeys & Smart Camera:** Intercepts shortcuts safely without modifying your native Maya Hotkey Sets, including surface-raycast *Fit View* in Paint/Sculpt modes and cursor-based virtual scrubbers.
+* **Non-Destructive Hotkeys & Smart Camera:** Intercepts shortcuts safely without modifying your native Maya Hotkey Sets, including surface-raycast *Fit View* in Paint/Sculpt/QuadDraw modes and cursor-based virtual scrubbers.
 
 ---
 
