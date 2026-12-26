@@ -1,4 +1,4 @@
-# CrazyBox Tools (v0.01) for Autodesk Maya 2027
+# CrazyBox Tools (v0.02) for Autodesk Maya 2027
 
 **CrazyBox Tools** is a custom rigging and skinning toolset for Autodesk Maya 2027, built to let you rotate, translate, and test joint deformations in real time while painting skin weights—without selecting joints in the viewport or dropping your active brush tool.
 
@@ -18,7 +18,7 @@
 
 ## 🚀 Installation
 
-1. Download the latest release archive (or clone the repository) and place the `CrazyBoxTools_v.01` folder in a permanent directory on your drive *(the shelf button links directly to its path)*.
+1. Download the latest release archive (or clone the repository) and place the `CrazyBoxTools_v.02` folder in a permanent directory on your drive *(the shelf button links directly to its path)*.
 2. Drag and drop `dragDrop_Installer.py` directly into an active **Autodesk Maya 2027** viewport.
 3. Choose **New Shelf** (creates a dedicated `CrazyBox` shelf tab) or **Current Shelf** to add the launch button.
 4. Click the **CrazyBox** icon on your shelf to open the main interface.
